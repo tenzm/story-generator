@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS story_characters (
     created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
 
-CREATE INDEX idx_story_characters_story_id ON story_characters(story_id);
+CREATE INDEX IF NOT EXISTS idx_story_characters_story_id ON story_characters(story_id);
 
 -- +goose Down
 DROP TABLE IF EXISTS story_characters;

@@ -46,10 +46,6 @@ func Run(ctx context.Context, cfg config.Config) error {
 	}
 	defer sqlDB.Close()
 
-	if err := goose.Up(sqlDB, "migrations"); err != nil {
-		return fmt.Errorf("failed to run migrations: %w", err)
-	}
-
 	// Initialize repository
 	repo := repository.NewStoryRepository(db)
 

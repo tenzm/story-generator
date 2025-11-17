@@ -18,6 +18,20 @@ services:
       timeout: 5s
       retries: 5
 
+  migrations:
+    platform: linux/amd64
+    image: ghcr.io/kukymbr/goose-docker:3.22.1
+    environment:
+      - GOOSE_DRIVER=postgres
+      - GOOSE_DBSTRING=host=postgres port=5432 user=postgres password=postgres dbname=lab003 sslmode=disable
+    volumes:
+      - ./migrations:/migrations
+    networks:
+      - lab003_network
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   ollama:
     image: ollama/ollama:latest
     container_name: lab003_ollama
@@ -46,6 +60,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
     restart: unless-stopped
 
   stories:
@@ -65,6 +81,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      migrations:
+        condition: service_completed_successfully
     restart: unless-stopped
 
   frontend:
